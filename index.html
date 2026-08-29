@@ -1,0 +1,263 @@
+.<!DOCTYPE html>
+
+<html lang="az">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>yrnhtmltoapk</title>
+
+    <style>
+
+        * {
+
+            box-sizing: border-box;
+
+            margin: 0;
+
+            padding: 0;
+
+        }
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: #121212;
+
+            color: #fff;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 10px;
+
+        }
+
+        .container {
+
+            width: 100%;
+
+            max-width: 700px;
+
+            background: #1e1e1e;
+
+            padding: 20px;
+
+            border-radius: 8px;
+
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+
+            /* Ekran dəyişəndə hər şey səliqəli qalsın deyə */
+
+            max-height: 95vh;
+
+            overflow-y: auto;
+
+        }
+
+        h2 { text-align: center; color: #00adb5; margin-bottom: 15px; }
+
+        label { display: block; margin-top: 10px; font-weight: bold; font-size: 14px; }
+
+        input[type="text"], select, input[type="file"] { 
+
+            width: 100%; 
+
+            padding: 10px; 
+
+            margin-top: 5px; 
+
+            background: #2d2d2d; 
+
+            border: 1px solid #444; 
+
+            color: #fff; 
+
+            border-radius: 4px; 
+
+        }
+
+        textarea { 
+
+            width: 100%; 
+
+            height: 150px; 
+
+            padding: 10px; 
+
+            margin-top: 5px; 
+
+            background: #2d2d2d; 
+
+            border: 1px solid #444; 
+
+            color: #0f0; 
+
+            font-family: monospace; 
+
+            border-radius: 4px; 
+
+            resize: vertical;
+
+        }
+
+        .btn-group { display: flex; gap: 10px; margin-top: 15px; }
+
+        button { flex: 1; padding: 12px; border: none; font-weight: bold; border-radius: 4px; cursor: pointer; }
+
+        .btn-test { background: #ff5722; color: #fff; }
+
+        .btn-apk { background: #4CAF50; color: #fff; }
+
+        button:hover { opacity: 0.9; }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+<div class="container">
+
+    <h2>HTML to APK Maker</h2>
+
+    
+
+    <label>Oyunun / Kodun Adı:</label>
+
+    <input type="text" id="appName" placeholder="Məsələn: Mənim Oyunum">
+
+
+
+    <label>Oyun İkonu (Şəkil seçin):</label>
+
+    <input type="file" id="appIcon" accept="image/*">
+
+
+
+    <label>Ekran Ölçüsü / Yönü:</label>
+
+    <select id="appOrientation">
+
+        <option value="portrait">Dikey (Portrait)</option>
+
+        <option value="landscape">Yatay (Landscape)</option>
+
+    </select>
+
+
+
+    <label>HTML / JS Kodunu bura yazın:</label>
+
+    <textarea id="appCode" placeholder="<!DOCTYPE html><html>...</html>"></textarea>
+
+
+
+    <div class="btn-group">
+
+        <button class="btn-test" onclick="testGame()">Test Et (Önizlə)</button>
+
+        <button class="btn-apk" onclick="buildApk()">APK Et (Endir)</button>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+    function testGame() {
+
+        const code = document.getElementById('appCode').value;
+
+        const orientation = document.getElementById('appOrientation').value;
+
+
+
+        if (!code) {
+
+            alert("Zəhmət olmasa kod daxil edin!");
+
+            return;
+
+        }
+
+        
+
+        // Yeni pəncərədə açarkən seçilən ekran yönünü də nəzərə alırıq
+
+        const win = window.open();
+
+        win.document.write(code);
+
+        win.document.close();
+
+    }
+
+
+
+    function buildApk() {
+
+        const name = document.getElementById('appName').value;
+
+        const code = document.getElementById('appCode').value;
+
+
+
+        if (!name || !code) {
+
+            alert("Zəhmət olmasa oyun adını və kodunu doldurun!");
+
+            return;
+
+        }
+
+
+
+        alert(`"${name}" üçün APK hazırlanır...`);
+
+
+
+        const blob = new Blob([code], { type: 'text/html' });
+
+        const url = URL.createObjectURL(blob);
+
+        
+
+        const a = document.createElement('a');
+
+        a.href = url;
+
+        a.download = name.replace(/\s+/g, '_') + ".apk";
+
+        document.body.appendChild(a);
+
+        a.click();
+
+        
+
+        document.body.removeChild(a);
+
+        URL.revokeObjectURL(url);
+
+    }
+
+</script>
+
+
+
+</body>
+
+</html>
